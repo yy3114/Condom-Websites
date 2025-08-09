@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>保險套的歷史與現況</title>
+    <!-- 引入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: #f0f4f8; /* 淺灰色背景 */
+            color: #333;
+        }
+        .container {
+            max-width: 960px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .section-header {
+            cursor: pointer;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            transition: transform 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff; /* 確保標題文字為白色以提高對比 */
+        }
+        .section-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .section-content {
+            display: none; /* 預設隱藏 */
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        .section-content.active {
+            display: block; /* 顯示 */
+        }
+        /* 標題中的圖片容器樣式，確保圖片小巧並維持比例 */
+        .condom-icon-container {
+            width: 40px; /* 設置一個小巧的寬度 */
+            height: auto; /* 高度自動 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* 標題中的圖片樣式 */
+        .condom-header-icon {
+            max-width: 100%;
+            height: auto;
+            /* 圖片過渡效果 */
+            transition: transform 0.3s ease;
+        }
+        /* 定義不同區塊的顏色主題 */
+        .color-1-header { background-color: #60a5fa; } /* 藍色 */
+        .color-1-header:hover { background-color: #3b82f6; }
+        .color-1-content { background-color: #dbeafe; border-left: 4px solid #60a5fa; color: #1e3a8a; }
+
+        .color-2-header { background-color: #4ade80; } /* 綠色 */
+        .color-2-header:hover { background-color: #22c55e; }
+        .color-2-content { background-color: #dcfce7; border-left: 4px solid #4ade80; color: #166534; }
+
+        .color-3-header { background-color: #a78bfa; } /* 紫色 */
+        .color-3-header:hover { background-color: #8b5cf6; }
+        .color-3-content { background-color: #ede9fe; border-left: 4px solid #a78bfa; color: #4c1d95; }
+        
+        .color-4-header { background-color: #fb923c; } /* 橘色 */
+        .color-4-header:hover { background-color: #f97316; }
+        .color-4-content { background-color: #fff7ed; border-left: 4px solid #fb923c; color: #9a3412; }
+
+        .color-5-header { background-color: #2dd4bf; } /* 青色 */
+        .color-5-header:hover { background-color: #14b8a6; }
+        .color-5-content { background-color: #ccfbf1; border-left: 4px solid #2dd4bf; color: #0f766e; }
+
+        .color-6-header { background-color: #e879f9; } /* 粉紅色 */
+        .color-6-header:hover { background-color: #d946ef; }
+        .color-6-content { background-color: #fae8ff; border-left: 4px solid #e879f9; color: #86198f; }
+
+        .color-7-header { background-color: #fde047; color: #333; } /* 黃色，文字改為黑色 */
+        .color-7-header:hover { background-color: #facc15; }
+        .color-7-content { background-color: #fefce8; border-left: 4px solid #fde047; color: #854d0e; }
+        
+        .color-8-header { background-color: #f87171; } /* 紅色 */
+        .color-8-header:hover { background-color: #ef4444; }
+        .color-8-content { background-color: #fef2f2; border-left: 4px solid #f87171; color: #991b1b; }
+
+        .color-9-header { background-color: #9ca3af; } /* 灰色 */
+        .color-9-header:hover { background-color: #6b7280; }
+        .color-9-content { background-color: #f3f4f6; border-left: 4px solid #9ca3af; color: #374151; }
+
+        .color-10-header { background-color: #5887c7; } /* 新增一個藍灰色 */
+        .color-10-header:hover { background-color: #3b608a; }
+        .color-10-content { background-color: #e6eef7; border-left: 4px solid #5887c7; color: #2e4d6d; }
+        
+        /* 新增的顏色主題 */
+        .color-11-header { background-color: #93c5fd; color: #000; } /* 淺藍色 */
+        .color-11-header:hover { background-color: #60a5fa; }
+        .color-11-content { background-color: #e0f2fe; border-left: 4px solid #93c5fd; color: #075985; }
+
+        @media (max-width: 768px) {
+            .grid-cols-2 {
+                grid-template-columns: 1fr; /* 在小螢幕上變為單欄 */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-4xl font-extrabold text-center text-blue-700 mb-8">保險套的奇妙旅程</h1>
+        <p class="text-center text-lg text-gray-600 mb-10">從古至今，小小保險套如何改變世界？</p>
+
+        <!-- 歷史與發明 -->
+        <div class="section">
+            <div class="section-header color-1-header" data-section="history">
+                <h2 class="text-2xl font-bold">歷史與發明</h2>
+                <div class="condom-icon-container">
+                    <img src="https://i.postimg.cc/rpbFDTqv/1754551325479.png" alt="保險套圖示" class="condom-header-icon">
+                </div>
+            </div>
+            <div class="section-content color-1-content" id="history-content">
+                <p>保險套的歷史可以追溯到數千年前。最早的證據來自法國的洞穴壁畫，描繪了類似保險套的物品，約有12,000至15,000年的歷史。古埃及、羅馬和亞洲文明也都有使用動物膀胱、腸道、皮革或油紙等材料製成的避孕或保護裝置的記載。</p>
+                <p>值得一提的是，保險套沒有單一且確定的「發明人」。它的發展是一系列技術與知識累積的結果。然而，歷史上有兩位重要人物：<strong>義大利解剖學家 Gabriel Fallopius</strong> 在16世紀首次有文字記載描述使用亞麻布套來預防梅毒；而 <strong>Charles Goodyear</strong> 則在19世紀發明了橡膠硫化技術，這項技術使得現代乳膠保險套的生產成為可能，是保險套歷史上一個巨大的轉捩點。</p>
+            </div>
+        </div>
+
+        <!-- 材料變化 -->
+        <div class="section">
+            <div class="section-header color-2-header" data-section="materials">
+                <h2 class="text-2xl font-bold">材料的演變</h2>
+                <div class="condom-icon-container">
+                    <img src="https://i.postimg.cc/rpbFDTqv/1754551325479.png" alt="保險套圖示" class="condom-header-icon">
+                </div>
+            </div>
+            <div class="section-content color-2-content" id="materials-content">
+                <p>保險套的材料經歷了顯著的演變：</p>
+                <ul class="list-disc list-inside ml-4 mt-2">
+                    <li><strong>早期：</strong> 動物腸道、膀胱、皮革、油紙、亞麻布等。這些材料通常厚重、不舒適，且效果有限。</li>
+                    <li><strong>19世紀中期：：</strong> 橡膠。硫化橡膠的發明使得保險套可以重複使用，但仍然較厚。</li>
+                    <li><strong>20世紀初：</strong> 液體乳膠。這種材料使得保險套可以製造得更薄、更強韌、更具彈性，並且是一次性使用，極大地提高了便利性和安全性。</li>
+                    <li><strong>現代：</strong> 除了天然乳膠，還有聚氨酯（Polyurethane）和聚異戊二烯（Polyisoprene）等非乳膠材料，適合對乳膠過敏的人群，同時提供更好的導熱性和觸感。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 目前的流行與趨勢 -->
+        <div class="section">
+            <div class="section-header color-3-header" data-section="popularity">
+                <h2 class="text-2xl font-bold">目前的流行與趨勢</h2>
+                <div class="condom-icon-container">
+                    <img src="https://i.postimg.cc/rpbFDTqv/1754551325479.png" alt="保險套圖示" class="condom-header-icon">
+                </div>
+            </div>
+            <div class="section-content color-3-content" id="popularity-content">
+                <p>保險套在全球範圍內仍然是最受歡迎且有效的避孕和性病預防方法之一。隨著性健康教育的普及和人們對安全性的重視，保險套的需求持續增長。現代保險套不僅注重安全性，也強調舒適度、薄度、多樣化設計（如螺紋、顆粒、香味）以及對環境友善的生產方式。</p>
+                <p>新興趨勢包括：</p>
+                <ul class="list-disc list-inside ml-4 mt-2">
+                    <li><strong>超薄型：</strong> 追求更自然的感覺。</li>
+                    <li><strong>環保與道德生產：</strong> 消費者越來越關注產品的來源和生產過程是否符合環保和道德標準。</li>
+                    <li><strong>個性化與創新：</strong> 針對不同需求和偏好開發更多元化的產品。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 世界保險套最暢銷國家與製造國 -->
+        <div class="section">
+            <div class="section-header color-4-header" data-section="countries">
+                <h2 class="text-2xl font-bold">暢銷國家與製造大國</h2>
+                <div class="condom-icon-container">
+                    <img src="https://i.postimg.cc/rpbFDTqv/1754551325479.png" alt="保險套圖示" class="condom-header-icon">
+                </div>
+            </div>
+            <div class="section-content color-4-content" id="countries-content">
+                <p>由於數據來源和統計方式的差異，很難精確指出單一的「最暢銷國家」或「製造國第一名」。然而，我們可以觀察到一些趨勢：</p>
+                <ul class="list-disc list-inside ml-4 mt-2">
+                    <li><strong>保險套消費大國：</strong> 由於人口基數和性健康意識的提高，<strong>中國、印度、美國、巴西</strong>等國家通常被認為是保險套消費量較大的市場。歐洲國家如英國、德國也有很高的使用率。</li>
+                    <li><strong>保險套製造大國：</strong> <strong>馬來西亞</strong>是全球最大的橡膠生產國之一，因此也是主要的乳膠保險套製造國。其他重要的製造國包括<strong>中國、泰國、印度</strong>等，這些國家擁有大型的生產設施和勞動力優勢。</li>
+                </ul>
+                <p>全球主要品牌如杜蕾斯（Durex）、特洛伊（Trojan）、岡本（Okamoto）等都在多個國家設有生產基地。</p>
+            </div>
+        </div>
+        
+        <!-- 有趣的統計與迷思 (合併後的區塊) -->
+        <div class="section">
+            <div class="section-header color-5-header" data-section="fun-stats-and-myths">
+                <h2 class="text-2xl font-bold">有趣的統計與迷思</h2>
+                <div class="condom-icon-container">
+                    <img src="https://i.postimg.cc/rpbFDTqv/1754551325479.png" alt="保險套圖示" class="condom-header-icon">
+                </div>
+            </div>
+            <div class="section-content color-5-content" id="fun-stats-and-myths-content">
+                <p>除了有趣的統計數據，還有一些你可能不知道的特別事實和常見迷思：</p>
+                <ul class="list-disc list-inside ml-4 mt-2">
+                    <li><strong>奧運村：</strong> 歷屆奧運會都會發放大量的保險套。例如，<strong>2016年里約奧運會</strong>發放了破紀錄的 <strong>45萬個</strong> 保險套，而 <strong>2024年巴黎奧運會</strong> 則發放了 <strong>30萬個</strong>，數量位居史上第二。</li>
+                    <li><strong>巴西嘉年華：</strong> 巴西政府每年都會在嘉年華期間免費發放數百萬個保險套。2020年，為了確保狂歡者的健康，發放了超過 <strong>1.28億個</strong> 保險套。</li>
+                    <li><strong>人均使用量：</strong> 由於統計標準不同，很難有確切的全球人均使用量排名。不過，有研究指出，由於人口基數大，<strong>中國</strong>是全球保險套年消費量最大的國家之一。</li>
+                    <li><strong>二戰期間的特殊用途：</strong> 在第二次世界大戰期間，士兵們會將保險套套在步槍槍管上，以防止槍管因潮濕而生鏽。</li>
+                    <li><strong>一個不雅的俗稱：：</strong> 在1960年代，用過的保險套在英文中被賦予一個不雅的俗稱：「Scumbag」，這個詞彙後來被廣泛用於形容不誠實或令人厭惡的人。</li>
+                    <li><strong>保險套也能裝水：</strong> 一個普通的乳膠保險套，在不破裂的情況下，能夠容納超過 <strong>4公升</strong> 的水。這個驚人的彈性證明了它的強韌度。</li>
+                    <li><strong>關於雙層保護的迷思：</strong> 許多人誤以為使用兩個保險套能提供雙重保護。然而，這是一個嚴重的迷思。兩層保險套之間的摩擦反而會增加破裂的風險，效果適得其反。</li>
+                    <li><strong>女性購買者：</strong> 根據一些研究，大約有 <strong>40%</strong> 的保險套是由女性購買的，這顯示女性在性健康方面越來越積極主動。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 保險套博物館 -->
+        <div class="section">
+            <div class="section-header color-6-header" data-section="museums">
+                <h2 class="text-2xl font-bold">保險套博物館</h2>
+                <div class="condom-icon-container">
+                    <img src="https://i.postimg.cc/rpbFDTqv/1754551325479.png" alt="保險套圖示" class="condom-header-icon">
+                </div>
+            </div>
+            <div class="section-content color-6-content" id="museums-content">
+                <p>是的，世界上確實存在保險套博物館！這些博物館旨在展示保險套的歷史、文化意義、避孕知識和性健康教育。其中最著名的是：</p>
+                <ul class="list-disc list-inside ml-4 mt-2">
+                    <li><strong>奧地利維也納保險套博物館（Condom Museum Vienna）：</strong> 收藏了大量不同時代、不同材料和設計的保險套，並介紹了其在社會和文化中的角色。</li>
+                    <li>其他國家如<strong>泰國、日本</strong>等地也曾有相關的展覽或小型博物館。這些場所不僅是歷史的見證，也是推廣安全性和性教育的重要平台。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 各個常用尺寸大小 -->
+        <div class="section">
+            <div class="section-header color-7-header" data-section="sizes">
+                <h2 class="text-2xl font-bold">常用尺寸大小</h2>
+                <div class="condom-icon-container">
+                    <img src="https://i.postimg.cc/rpbFDTqv/1754551325479.png" alt="保險套圖示" class="condom-header-icon">
+                </div>
+            </div>
+            <div class="section-content color-7-content" id="sizes-content">
+                <p>保險套的尺寸通常以「標稱寬度」（Nominal Width）來衡量，這是指保險套在平放時的寬度，而不是周長或直徑。選擇合適的尺寸對於舒適度、安全性和有效性都至關重要。</p>
+                <p>常見的標稱寬度範圍如下：</p>
+                <ul class="list-disc list-inside ml-4 mt-2">
+                    <li><strong>標準尺寸：</strong> 大多數保險套的標稱寬度在 <strong>52mm 至 54mm</strong> 之間。這是最常見的尺寸，適合大部分男性。</li>
+                    <li><strong>加大尺寸：</strong> 標稱寬度通常在 <strong>55mm 至 57mm</strong> 或更大，適合需要更大尺寸的用戶。</li>
+                    <li><strong>緊密尺寸：</strong> 標稱寬度可能在 <strong>49mm 至 51mm</strong> 之間，適合需要更緊密貼合的用戶。</li>
+                </ul>
+                <p>除了標稱寬度，保險套的長度也有所不同，但寬度是選擇時更關鍵的因素。建議用戶根據個人情況選擇最合適的尺寸，許多品牌也提供尺寸指南。</p>
+            </div>
+        </div>
+
+        <!-- 常見形狀與設計 (新增區塊) -->
+        <div class="section">
+            <div class="section-header color-10-header" data-section="shapes">
+                <h2 class="text-2xl font-bold">常見形狀與設計</h2>
+                <div class="condom-icon-container">
+                    <img src="https://i.postimg.cc/rpbFDTqv/1754551325479.png" alt="保險套圖示" class="condom-header-icon">
+                </div>
+            </div>
+            <div class="section-content color-10-content" id="shapes-content">
+                <p>除了尺寸，保險套的形狀和設計也十分多樣，以滿足不同的需求和偏好：</p>
+                <ul class="list-disc list-inside ml-4 mt-2">
+                    <li><strong>標準型（Straight-Walled）：</strong> 最常見的基本形狀，側面平直，提供均勻的貼合感。</li>
+                    <li><strong>貼合型（Snug Fit）：</strong> 側面更緊密，通常用於需要更緊密貼合的用戶，以增加安全感和敏感度。</li>
+                    <li><strong>合身型（Comfort/Anatomically Shaped）：</strong> 在前端留有較多空間，符合人體工學設計，提供更佳的舒適度。</li>
+                    <li><strong>螺紋型/顆粒型（Ribbed/Dotted）：</strong> 表面帶有螺紋或顆粒，旨在增加刺激感。</li>
+                    <li><strong>末端擴大型（Flared）：</strong> 頂端較寬，提供更佳的空間感，防止過度緊繃。</li>
+                    <li><strong>多種風味/顏色：</strong> 在非功能性的設計上，許多品牌也推出了各種風味和顏色的保險套，增加情趣。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 時尚精品保險套與最大廠商 -->
+        <div class="section">
+            <div class="section-header color-8-header" data-section="luxury-brands">
+                <h2 class="text-2xl font-bold">時尚精品與主要廠商</h2>
+                <div class="condom-icon-container">
+                    <img src="https://i.postimg.cc/rpbFDTqv/1754551325479.png" alt="保險套圖示" class="condom-header-icon">
+                </div>
+            </div>
+            <div class="section-content color-8-content" id="luxury-brands-content">
+                <p>近年來，保險套也開始融入時尚和精品元素，一些設計師品牌或高端生活品牌會推出限量版或設計獨特的保險套包裝，將其視為一種生活態度或藝術品，而非僅僅是醫療用品。這類產品通常在包裝設計上更為精緻，強調品牌形象和獨特性。</p>
+                <p><strong>全球最大的保險套製造商/品牌：</strong></p>
+                <ul class="list-disc list-inside ml-4 mt-2">
+                    <li><strong>杜蕾斯 (Durex)：</strong> 隸屬於英國利潔時集團（Reckitt Benckiser），是全球最知名的保險套品牌之一，市場份額巨大，產品線豐富。</li>
+                    <li><strong>特洛伊 (Trojan)：</strong> 主要在北美市場佔據主導地位，隸屬於美國丘奇與德懷特公司（Church & Dwight）。</li>
+                    <li><strong>岡本 (Okamoto)：</strong> 日本品牌，以其超薄技術聞名，在全球特別是亞洲市場有很高的聲譽。</li>
+                    <li><strong>安思爾 (Ansell)：</strong> 澳大利亞公司，除了保險套，也是全球領先的醫療和工業手套製造商。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 創意行銷 -->
+        <div class="section">
+            <div class="section-header color-9-header" data-section="marketing">
+                <h2 class="text-2xl font-bold">創意行銷策略</h2>
+                <div class="condom-icon-container">
+                    <img src="https://i.postimg.cc/rpbFDTqv/1754551325479.png" alt="保險套圖示" class="condom-header-icon">
+                </div>
+            </div>
+            <div class="section-content color-9-content" id="marketing-content">
+                <p>保險套的行銷往往需要平衡健康教育與品牌推廣，同時避免過於露骨或引起反感。成功的創意行銷策略包括：</p>
+                <ul class="list-disc list-inside ml-4 mt-2">
+                    <li><strong>幽默與趣味：</strong> 利用輕鬆幽默的方式打破尷尬，例如杜蕾斯在社交媒體上經常發布機智的文案和圖片，將產品與時事熱點結合。</li>
+                    <li><strong>藝術與設計：</strong> 邀請藝術家或設計師為保險套包裝進行創意設計，使其更具吸引力，甚至成為收藏品。</li>
+                    <li><strong>社會責任與公益：</strong> 將品牌與性健康教育、愛滋病預防等公益活動結合，提升品牌形象和社會影響力。例如，世界愛滋病日期間的宣傳活動。</li>
+                    <li><strong>名人代言與合作：</strong> 與健康、時尚或娛樂界名人合作，提升產品的關注度和接受度。</li>
+                    <li><strong>情感連結：</strong> 強調保險套在親密關係中扮演的角色，不僅是保護，更是關愛和責任的體現。</li>
+                    <li><strong>互動式體驗：</strong> 透過線上遊戲、AR/VR體驗等方式，讓消費者在輕鬆的氛圍中了解產品信息。</li>
+                </ul>
+                <p>成功的行銷不僅能提高銷售額，更能促進公眾對性健康的認識和負責任的態度。</p>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sectionHeaders = document.querySelectorAll('.section-header');
+            // 保險套「收合」的圖片 URL
+            const imageUrlWrapped = 'https://i.postimg.cc/rpbFDTqv/1754551325479.png';
+            // 保險套「展開」的圖片 URL
+            const imageUrlUnwrapped = 'https://i.postimg.cc/659w5qd8/1754551344704.png';
+            
+            sectionHeaders.forEach(header => {
+                // 為每個標題設置初始圖片為「收合」狀態
+                const initialImage = header.querySelector('.condom-header-icon');
+                if (initialImage) {
+                    initialImage.src = imageUrlWrapped;
+                }
+
+                header.addEventListener('click', function() {
+                    const sectionId = this.dataset.section;
+                    const content = document.getElementById(sectionId + '-content');
+                    const clickedImage = this.querySelector('.condom-header-icon');
+
+                    // 檢查當前點擊的區塊是否已經是活動狀態
+                    const isActive = content.classList.contains('active');
+
+                    // 關閉所有其他開啟的區塊內容，並將其圖片重置為「收合」狀態
+                    document.querySelectorAll('.section-content.active').forEach(item => {
+                        // 排除當前點擊的區塊
+                        if (item !== content) {
+                            item.classList.remove('active');
+                            const otherImage = item.previousElementSibling.querySelector('.condom-header-icon');
+                            if (otherImage) {
+                                otherImage.src = imageUrlWrapped;
+                            }
+                        }
+                    });
+
+                    // 切換當前點擊的內容區塊的顯示狀態
+                    content.classList.toggle('active');
+
+                    // 根據內容區塊的最新狀態來切換圖片
+                    if (content.classList.contains('active')) {
+                        // 如果內容展開，則顯示「展開」的圖片
+                        clickedImage.src = imageUrlUnwrapped;
+                    } else {
+                        // 如果內容收合，則顯示「收合」的圖片
+                        clickedImage.src = imageUrlWrapped;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
